@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Campus | Service Portal</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">SC</div><div><b>Smart Campus</b><small>Service Portal</small></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <a class="nav-item active" href="#dashboard"><span>▦</span> Dashboard</a>
+    <a class="nav-item" href="#requests"><span>▤</span> Service Requests</a>
+    <a class="nav-item" href="#announcements"><span>◉</span> Announcements</a>
+    <div class="sidebar-bottom"><div class="help-card"><div class="help-icon">?</div><b>Need assistance?</b><p>Raise a service request and our campus team will help you.</p><button onclick="openModal()">Create request ↗</button></div><div class="user"><div class="avatar">BS</div><div><b>Brij Sheth</b><small>Student · 92400120404</small></div></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">MARWADI UNIVERSITY / CAMPUS SERVICES</span><h1>Campus Service Dashboard</h1></div><button class="primary" onclick="openModal()">＋ New Request</button></header>
+    <section class="welcome"><div><span class="welcome-tag">STUDENT SERVICE CENTER</span><h2>Good day, Brij <span>✦</span></h2><p>One place for campus support, service requests and updates.</p></div><div class="welcome-art">⌂<span>✦</span></div></section>
+
+    <section id="dashboard" class="stats">
+      <article class="stat"><div class="stat-top"><span>Total Requests</span><span class="stat-icon purple">▤</span></div><strong id="totalCount">0</strong><small>All submitted requests</small></article>
+      <article class="stat"><div class="stat-top"><span>Submitted</span><span class="stat-icon blue">◷</span></div><strong id="submittedCount">0</strong><small>Waiting for review</small></article>
+      <article class="stat"><div class="stat-top"><span>In Progress</span><span class="stat-icon orange">↻</span></div><strong id="progressCount">0</strong><small>Being handled by staff</small></article>
+      <article class="stat"><div class="stat-top"><span>Resolved</span><span class="stat-icon green">✓</span></div><strong id="resolvedCount">0</strong><small>Successfully completed</small></article>
+    </section>
+
+    <section id="requests" class="panel">
+      <div class="panel-head"><div><h3>Service Requests</h3><p>Track and manage campus service requests</p></div><span class="live"><i></i> Live data</span></div>
+      <div class="filters"><input id="searchBox" placeholder="⌕  Search by student, ID or subject..." oninput="loadRequests()" /><select id="statusFilter" onchange="loadRequests()"><option>All</option><option>Submitted</option><option>In Progress</option><option>Resolved</option><option>Rejected</option></select><select id="categoryFilter" onchange="loadRequests()"><option>All</option><option>IT Support</option><option>Maintenance</option><option>Library</option><option>Hostel</option><option>Transport</option><option>Other</option></select></div>
+      <div class="table-wrap"><table><thead><tr><th>REQUEST</th><th>STUDENT</th><th>CATEGORY</th><th>DATE</th><th>PRIORITY</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="requestRows"></tbody></table></div>
+      <div id="emptyState" class="empty" hidden>No requests found. Create a new request to get started.</div>
+    </section>
+
+    <section id="announcements" class="bottom-grid">
+      <div class="panel announcement"><div class="panel-head"><div><h3>Campus Announcements</h3><p>Important service updates</p></div><span class="announcement-icon">◉</span></div><div class="notice"><span class="notice-dot"></span><div><b>IT Helpdesk Timings</b><p>Support desk is available Monday to Friday, 9:00 AM – 5:00 PM.</p><small>Campus IT Services</small></div></div><div class="notice"><span class="notice-dot amber"></span><div><b>Library Service Update</b><p>Book renewal and membership queries can be submitted through this portal.</p><small>Central Library</small></div></div></div>
+      <div class="panel quick"><h3>Quick Service Categories</h3><p>Choose a category when raising a request.</p><div class="category-grid"><button onclick="openModal('IT Support')"><span>⌘</span>IT Support</button><button onclick="openModal('Maintenance')"><span>⚒</span>Maintenance</button><button onclick="openModal('Library')"><span>▣</span>Library</button><button onclick="openModal('Transport')"><span>⌁</span>Transport</button><button onclick="openModal('Hostel')"><span>⌂</span>Hostel</button><button onclick="openModal('Other')"><span>＋</span>Other</button></div></div>
+    </section>
+    <footer>© 2026 Smart Campus Service Portal <span>DN-11 · ASP.NET Core Web API</span></footer>
+  </main>
+
+  <div id="requestModal" class="modal" aria-hidden="true"><div class="modal-card"><div class="modal-head"><div><span class="eyebrow">CAMPUS SUPPORT</span><h2>Submit a Service Request</h2><p>Tell us what you need help with.</p></div><button class="close" onclick="closeModal()">×</button></div>
+    <form id="requestForm"><div class="form-grid"><label>Student Name<input name="studentName" required value="Brij Sheth" /></label><label>Enrollment Number<input name="enrollmentNo" required value="92400120404" /></label><label>Email Address<input name="email" type="email" required value="brij@example.com" /></label><label>Service Category<select name="category" id="formCategory"><option>IT Support</option><option>Maintenance</option><option>Library</option><option>Hostel</option><option>Transport</option><option>Other</option></select></label><label class="full">Request Subject<input name="subject" maxlength="100" required placeholder="Briefly describe the issue" /></label><label>Priority<select name="priority"><option>Low</option><option selected>Medium</option><option>High</option></select></label><label class="full">Description<textarea name="description" required minlength="10" maxlength="700" rows="4" placeholder="Provide details so the campus team can assist you..."></textarea></label></div><div class="modal-actions"><button type="button" class="secondary" onclick="closeModal()">Cancel</button><button class="primary" type="submit">Submit Request →</button></div></form>
+  </div></div>
+  <div id="detailModal" class="modal" aria-hidden="true"><div class="modal-card"><div class="modal-head"><div><span class="eyebrow">REQUEST DETAILS</span><h2 id="detailTitle">Request</h2></div><button class="close" onclick="closeDetail()">×</button></div><div id="detailBody"></div></div></div>
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
